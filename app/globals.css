@@ -293,6 +293,19 @@
 .nav-admin:hover {
   color: #E50914;
 }
+.nav-login {
+  border: 1px solid rgba(237, 235, 230, 0.4);
+  color: #EDEBE6;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-login:hover {
+  border-color: #E50914;
+  color: #E50914;
+}
 
 /* Brutalist nav link styles — light */
 html.light .nav-brutalist {
@@ -308,6 +321,14 @@ html.light .nav-admin {
   color: rgba(15, 15, 15, 0.3);
 }
 html.light .nav-admin:hover {
+  color: #E50914;
+}
+html.light .nav-login {
+  border-color: rgba(15, 15, 15, 0.35);
+  color: #1A1A1A;
+}
+html.light .nav-login:hover {
+  border-color: #E50914;
   color: #E50914;
 }
 
