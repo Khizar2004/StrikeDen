@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 import { useTheme } from "./ThemeProvider";
 
+const CHECKIN_APP_URL = "https://strikeden-checkin.pages.dev/app/";
+
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -111,12 +113,12 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 href={link.path}
-                className={`text-[13px] uppercase font-medium ${
+                className={`text-[13px] uppercase font-medium whitespace-nowrap ${
                   pathname === link.path ? "nav-brutalist-active" : "nav-brutalist"
                 }`}
                 style={{ letterSpacing: "0.08em" }}
@@ -127,7 +129,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Right Actions */}
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-5">
             <ThemeToggle />
             <Link href="/admin/login" className="nav-admin">
               <span className="sr-only">Admin</span>
@@ -147,10 +149,18 @@ export default function Navbar() {
               </svg>
             </Link>
 
+            {/* Member and staff login (check-in app) */}
+            <a
+              href={CHECKIN_APP_URL}
+              className="nav-login px-5 py-[7px] text-[11px]"
+            >
+              Login
+            </a>
+
             {/* Compact BrutalistButton CTA */}
             <Link
               href="/contact"
-              className="relative inline-block overflow-hidden px-5 py-2 group"
+              className="relative inline-block whitespace-nowrap overflow-hidden px-5 py-2 group"
               style={{ background: isDark ? "#EDEBE6" : "#1A1A1A" }}
             >
               <span
@@ -167,7 +177,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Toggle */}
-          <div className="md:hidden flex items-center gap-3 z-50">
+          <div className="lg:hidden flex items-center gap-3 z-50">
             <ThemeToggle />
             <button
             onClick={toggleMobileMenu}
@@ -208,10 +218,11 @@ export default function Navbar() {
             animate="open"
             exit="closed"
             variants={mobileMenuVariants}
-            className="fixed inset-0 z-40 flex flex-col justify-center px-6 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto px-6 pt-20 pb-8 lg:hidden"
             style={{ background: isDark ? "#0F0F0F" : "#FFFFFF" }}
           >
-            <div className="flex flex-col gap-1">
+            {/* Auto margins center the menu but still let it scroll on short screens */}
+            <div className="mt-auto flex flex-col gap-1">
               {navLinks.map((link) => (
                 <motion.div key={link.path} variants={mobileItemVariants}>
                   <Link
@@ -219,7 +230,7 @@ export default function Navbar() {
                     onClick={closeMobile}
                     className="block font-display uppercase"
                     style={{
-                      fontSize: "clamp(2.5rem, 10vw, 5rem)",
+                      fontSize: "clamp(2.5rem, min(10vw, 10vh), 5rem)",
                       lineHeight: 1,
                       letterSpacing: "-0.03em",
                       color:
@@ -232,8 +243,19 @@ export default function Navbar() {
               ))}
             </div>
 
+            {/* Member and staff login (check-in app) */}
+            <motion.div variants={mobileItemVariants} className="mt-8">
+              <a
+                href={CHECKIN_APP_URL}
+                onClick={closeMobile}
+                className="nav-login block w-full max-w-sm py-4 text-sm text-center"
+              >
+                Login
+              </a>
+            </motion.div>
+
             {/* Bottom links */}
-            <motion.div variants={mobileItemVariants} className="mt-12">
+            <motion.div variants={mobileItemVariants} className="mt-8 mb-auto">
               <div
                 className="h-px mb-6"
                 style={{ background: isDark ? "rgba(237,235,230,0.1)" : "rgba(0,0,0,0.08)" }}
